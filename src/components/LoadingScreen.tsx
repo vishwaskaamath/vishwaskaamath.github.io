@@ -102,6 +102,18 @@ export default function LoadingScreen({
                 VISHWAS KAMATH
               </span>
             </p>
+            {/* Phones only: the bar hint is too small there, so say it big. */}
+            <div className="loader-device">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1.5" y="2.5" width="13" height="8.5" rx="1.2" />
+                <path d="M6 13.5h4M8 11v2.5" />
+              </svg>
+              <strong>Best on a laptop or desktop</strong>
+              <span>
+                It works on your phone, but the motion, music and interactions
+                are made for a bigger screen.
+              </span>
+            </div>
             <div className="loader-bar">
               <i className="loader-line" />
               <span data-label>STANDBY</span>

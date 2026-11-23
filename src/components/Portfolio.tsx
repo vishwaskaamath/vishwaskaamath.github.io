@@ -17,6 +17,7 @@ import WavyBackground from "./WavyBackground";
 import RibbonCursor from "./RibbonCursor";
 import WarpedText from "./WarpedText";
 import LoadingScreen from "./LoadingScreen";
+import DeviceNotice from "./DeviceNotice";
 import KineticPill from "./KineticPill";
 import { useRouter } from "next/navigation";
 import { useShell } from "./SiteShell";
@@ -321,6 +322,7 @@ export default function Portfolio() {
           />
         </div>
         {loading && <LoadingScreen onComplete={loaded} />}
+        <DeviceNotice ready={!loading} />
         <RibbonCursor
           dragRef={dragRef}
           reducedMotion={reducedMotion}
