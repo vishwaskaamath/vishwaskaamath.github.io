@@ -114,6 +114,21 @@ export type Project = {
 // Footage comes from the supplied Videos folder; no client relationship is implied.
 export const projects: Project[] = [
   {
+    id: "hello",
+    slug: "hi-im-vishwas",
+    title: ["Hey!", "Welcome to", "my portfolio"],
+    shortTitle: "Hi, I'm Vishwas",
+    role: "MOTION GRAPHICS",
+    year: "2026",
+    tools: [toolCatalog.figma, toolCatalog.ae],
+    video: "/media/hello.mp4",
+    poster: "/media/hello.jpg",
+    accentPalette: ["#FF4D1C", "#E9B872", "#702633"],
+    kind: "SELF INTRO",
+    description:
+      "A quick hello before the rest of the work. I laid out the frames in Figma and animated it all in After Effects, pulling in clips from my own projects and a peek at this site.",
+  },
+  {
     id: "pocket",
     slug: "saas-in-motion",
     title: ["SaaS", "in Motion"],

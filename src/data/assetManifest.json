@@ -138,5 +138,20 @@
     "url": "/media/induction-full.mp4",
     "bytes": 5340192,
     "kind": "video"
+  },
+  {
+    "url": "/media/hello.jpg",
+    "bytes": 21866,
+    "kind": "image"
+  },
+  {
+    "url": "/media/hello.mp4",
+    "bytes": 3988044,
+    "kind": "video"
+  },
+  {
+    "url": "/media/hello-full.mp4",
+    "bytes": 17296009,
+    "kind": "video"
   }
 ]

@@ -7,13 +7,17 @@ const files = [
   ["IconicFinal.mp4", "iconic", 10],
   ["OCSAR.mp4", "oscar", 8],
   ["2026-10-30 17-36-39.mp4", "induction", 2],
+  ["Hi, I'm Vishwas.mp4", "hello", 1.6],
 ];
+// Pass ids to prepare only those, e.g. `node scripts/prepare-added-media.mjs hello`.
+const only = process.argv.slice(2);
 const run = (args) =>
   execFileSync(ffmpeg, ["-y", "-loglevel", "error", ...args], {
     windowsHide: true,
     stdio: "inherit",
   });
 for (const [name, id, ss] of files) {
+  if (only.length && !only.includes(id)) continue;
   const input = path.resolve("../Videos", name);
   console.log("Preparing", id);
   run([
@@ -83,7 +87,7 @@ for (const [name, id, ss] of files) {
       "-crf",
       "18",
       "-maxrate",
-      id === "oscar" ? "3600k" : "6200k",
+      id === "oscar" ? "3600k" : id === "hello" ? "3300k" : "6200k",
       "-bufsize",
       "7200k",
       "-pix_fmt",
