@@ -129,6 +129,21 @@ export const projects: Project[] = [
       "A quick hello before the rest of the work. I laid out the frames in Figma and animated it all in After Effects, pulling in clips from my own projects and a peek at this site.",
   },
   {
+    id: "airpods",
+    slug: "airpods-pro",
+    title: ["AirPods", "Pro"],
+    shortTitle: "AirPods Pro",
+    role: "3D PRODUCT FILM",
+    year: "2026",
+    tools: [toolCatalog.blender, toolCatalog.ae],
+    video: "/media/airpods.mp4",
+    poster: "/media/airpods.jpg",
+    accentPalette: ["#F26B1D", "#F3EFE6", "#3A3A3A"],
+    kind: "PRODUCT MOTION",
+    description:
+      "A 16 second spec ad for AirPods Pro, made vertical for phones. Built and lit in Blender, then timed to the music and finished in After Effects. Not affiliated with Apple.",
+  },
+  {
     id: "pocket",
     slug: "saas-in-motion",
     title: ["SaaS", "in Motion"],

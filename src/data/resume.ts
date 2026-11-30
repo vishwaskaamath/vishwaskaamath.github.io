@@ -72,7 +72,7 @@ export const resume = {
       unit: "TOOLS",
       label: "One pipeline across 2D, 3D & interface",
     },
-    { value: 8.45, suffix: "", unit: "SGPA", label: "BBA at PES University" },
+    { value: 8.45, suffix: "", unit: "CGPA", label: "BBA at PES University" },
   ],
   clips: [
     {
@@ -138,11 +138,11 @@ export const resume = {
       title: "Bachelor of Business Administration (BBA)",
       org: "PES University",
       bullets: [
-        "Focus on business strategy, performance marketing and operations.",
+        "Focus on business strategy, finance, performance marketing and operations.",
         "It's why I like to understand the audience and the goal before I open a timeline.",
       ],
       tone: "ink",
-      score: "SGPA 8.45",
+      score: "CGPA 8.45",
     },
     {
       id: "vara",
@@ -212,8 +212,11 @@ export const resume = {
   /** End credits: one item per line, like a film's credit roll. */
   credits: [
     ["EDUCATION", ["PES University", "BBA, 2025 to present"]],
-    ["FOCUS", ["Business strategy", "Performance marketing", "Operations"]],
-    ["SGPA", ["8.45"]],
+    [
+      "FOCUS",
+      ["Business strategy", "Finance", "Performance marketing", "Operations"],
+    ],
+    ["CGPA", ["8.45"]],
     [
       "LANGUAGES",
       ["English (fluent)", "Hindi (proficient)"],

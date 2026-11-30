@@ -8,6 +8,7 @@ const files = [
   ["OCSAR.mp4", "oscar", 8],
   ["2026-10-30 17-36-39.mp4", "induction", 2],
   ["Hi, I'm Vishwas.mp4", "hello", 1.6],
+  ["D:/Claude/Videos/Final Videos/Airpods Product video.mp4", "airpods", 15],
 ];
 // Pass ids to prepare only those, e.g. `node scripts/prepare-added-media.mjs hello`.
 const only = process.argv.slice(2);
@@ -77,7 +78,9 @@ for (const [name, id, ss] of files) {
       "-i",
       input,
       "-vf",
-      "scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2",
+      id === "airpods"
+        ? "scale=1920:1920:force_original_aspect_ratio=decrease:force_divisible_by=2"
+        : "scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2",
       "-c:v",
       "libx264",
       "-threads",

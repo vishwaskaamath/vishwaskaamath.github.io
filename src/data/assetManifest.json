@@ -153,5 +153,20 @@
     "url": "/media/hello-full.mp4",
     "bytes": 17296009,
     "kind": "video"
+  },
+  {
+    "url": "/media/airpods.jpg",
+    "bytes": 84462,
+    "kind": "image"
+  },
+  {
+    "url": "/media/airpods.mp4",
+    "bytes": 682527,
+    "kind": "video"
+  },
+  {
+    "url": "/media/airpods-full.mp4",
+    "bytes": 9667098,
+    "kind": "video"
   }
 ]
