@@ -156,17 +156,17 @@
   },
   {
     "url": "/media/airpods.jpg",
-    "bytes": 84462,
+    "bytes": 82201,
     "kind": "image"
   },
   {
     "url": "/media/airpods.mp4",
-    "bytes": 682527,
+    "bytes": 708139,
     "kind": "video"
   },
   {
     "url": "/media/airpods-full.mp4",
-    "bytes": 9667098,
+    "bytes": 9532404,
     "kind": "video"
   }
 ]
