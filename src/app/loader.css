@@ -14,7 +14,7 @@
   right: 0;
   height: 50%;
   overflow: hidden;
-  background: #09090b;
+  background: #242427;
   transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
@@ -55,12 +55,12 @@
   line-height: 0.86;
   letter-spacing: 0.005em;
   white-space: nowrap;
-  color: #f3efe6;
+  color: #efebf3;
 }
 .loader-name-fill {
   position: absolute;
   inset: 0 4vw;
-  color: #ff4d1c;
+  color: #f2c14e;
   clip-path: inset(0 calc(100% - var(--p)) 0 0);
 }
 .loader-bar {
@@ -76,7 +76,7 @@
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 11px;
   letter-spacing: 0.22em;
-  color: rgba(243, 239, 230, 0.62);
+  color: rgba(239, 235, 243, 0.62);
 }
 .loader-line {
   position: absolute;
@@ -86,13 +86,13 @@
   height: 1px;
   background: linear-gradient(
       90deg,
-      #ff4d1c var(--p),
-      rgba(243, 239, 230, 0.12) var(--p)
+      #f2c14e var(--p),
+      rgba(239, 235, 243, 0.12) var(--p)
     )
     no-repeat;
 }
 .loader-count {
-  color: #f3efe6;
+  color: #efebf3;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.12em;
@@ -105,7 +105,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: rgba(243, 239, 230, 0.78);
+  color: rgba(239, 235, 243, 0.78);
   white-space: nowrap;
   transform: translateX(-50%);
 }
@@ -114,7 +114,7 @@
   width: 15px;
   height: 15px;
   fill: none;
-  stroke: #ff4d1c;
+  stroke: #f2c14e;
   stroke-width: 1.4;
   stroke-linecap: round;
 }
@@ -139,10 +139,10 @@
     gap: 8px;
     width: min(84vw, 340px);
     padding: 18px 20px 20px;
-    border: 1px solid rgba(255, 77, 28, 0.45);
+    border: 1px solid rgba(242, 193, 78, 0.45);
     border-radius: 18px;
-    background: rgba(255, 77, 28, 0.08);
-    color: #f3efe6;
+    background: rgba(242, 193, 78, 0.08);
+    color: #efebf3;
     text-align: center;
     transform: translateX(-50%);
   }
@@ -150,7 +150,7 @@
     width: 26px;
     height: 26px;
     fill: none;
-    stroke: #ff4d1c;
+    stroke: #f2c14e;
     stroke-width: 1.4;
     stroke-linecap: round;
   }
@@ -165,7 +165,7 @@
     font-family: var(--font-pally), sans-serif;
     font-size: 0.86rem;
     line-height: 1.45;
-    color: rgba(243, 239, 230, 0.72);
+    color: rgba(239, 235, 243, 0.72);
   }
   .loader-bar {
     bottom: 22px;

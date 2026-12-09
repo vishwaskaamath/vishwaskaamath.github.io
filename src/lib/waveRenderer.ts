@@ -60,12 +60,12 @@ export function createWaveRenderer(canvas: HTMLCanvasElement) {
   ) => {
     const dt = d.dt ?? 1 / 60,
       k = 1 - Math.exp(-2.4 * dt),
-      palette = d.palette ?? ["#8B5CF6", "#10B981", "#00B8C9"];
+      palette = d.palette ?? ["#6B5B7B", "#9C7E36", "#3E3550"];
     colors = colors.map((c, i) =>
       c.map((v, j) => v + (rgb(palette[i])[j] - v) * k),
     );
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#09090b";
+    ctx.fillStyle = "#242427";
     ctx.fillRect(0, 0, width, height);
     f.clearRect(0, 0, fog.width, fog.height);
     f.globalCompositeOperation = "screen";
@@ -123,7 +123,7 @@ export function createWaveRenderer(canvas: HTMLCanvasElement) {
       d.mouseY,
       550,
     );
-    torch.addColorStop(0, "rgba(243,239,230,.055)");
+    torch.addColorStop(0, "rgba(239,235,243,.055)");
     torch.addColorStop(1, "transparent");
     ctx.fillStyle = torch;
     ctx.fillRect(0, 0, width, height);
@@ -168,7 +168,7 @@ export function createWaveRenderer(canvas: HTMLCanvasElement) {
           ),
           len = 6 + q * 5;
         ctx.strokeStyle =
-          q > 0.02 ? `rgba(255,77,28,${0.08 + q * 0.3})` : `rgba(${ink},.08)`;
+          q > 0.02 ? `rgba(242,193,78,${0.08 + q * 0.3})` : `rgba(${ink},.08)`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(
@@ -198,7 +198,7 @@ export function createWaveRenderer(canvas: HTMLCanvasElement) {
         y = m.y * height - d.mouseY * 0.012 * m.z;
       ctx.fillStyle =
         i % 3
-          ? `rgba(255,77,28,${0.08 + m.z * 0.24})`
+          ? `rgba(242,193,78,${0.08 + m.z * 0.24})`
           : `rgba(${ink},${0.08 + m.z * 0.2})`;
       ctx.beginPath();
       ctx.ellipse(
@@ -264,9 +264,9 @@ export function createWaveRenderer(canvas: HTMLCanvasElement) {
     }
     groups.forEach((path, i) => {
       ctx.strokeStyle = [
-        "rgba(165,38,10,.4)",
-        "rgba(255,77,28,.55)",
-        "rgba(255,115,62,.65)",
+        "rgba(124,106,145,.45)",
+        "rgba(242,193,78,.55)",
+        "rgba(248,212,128,.65)",
       ][i];
       ctx.lineWidth = 0.9 + i * 0.15;
       ctx.stroke(path);
@@ -286,9 +286,9 @@ export function createWaveRenderer(canvas: HTMLCanvasElement) {
           1;
       const pulseX = pulsePositions[i] * (width + 210) - 30;
       const g = ctx.createLinearGradient(pulseX - 180, 0, pulseX + 30, 0);
-      g.addColorStop(0, "rgba(255,77,28,0)");
-      g.addColorStop(0.55, "rgba(255,110,60,.45)");
-      g.addColorStop(0.88, "rgba(255,225,200,.95)");
+      g.addColorStop(0, "rgba(242,193,78,0)");
+      g.addColorStop(0.55, "rgba(246,205,110,.45)");
+      g.addColorStop(0.88, "rgba(255,242,210,.95)");
       g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.strokeStyle = g;
       for (const [line, alpha] of [

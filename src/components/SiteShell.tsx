@@ -109,7 +109,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         px = Math.floor((px * width * 0.93) / w);
         s.font = `700 ${px}px "Bebas Neue", sans-serif`;
       }
-      s.fillStyle = "#111113";
+      s.fillStyle = "#2b2b2e";
       s.fillText(word, width * 0.035, height * 0.95);
       return stamp;
     };
@@ -138,7 +138,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         }
         const e = t.elapsed;
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = "#F3EFE6";
+        ctx.fillStyle = "#efebf3";
         const cover = e < COVERED,
           uncover = e >= UNCOVER,
           wave = cover

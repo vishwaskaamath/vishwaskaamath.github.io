@@ -4,7 +4,7 @@ import { damp, subscribeTicker } from "@/lib/masterTicker";
 import { createWaveRenderer } from "@/lib/waveRenderer";
 
 /** The About story's palette: orange, wine and deep teal. */
-const PALETTE = ["#FF4D1C", "#702633", "#18564e"];
+const PALETTE = ["#6B5B7B", "#9C7E36", "#3E3550"];
 
 /**
  * The About page's backdrop for the résumé page: soft colour field, the
