@@ -26,9 +26,6 @@ import type { WheelDrag } from "@/hooks/useProjectWheel";
 const T0 = 2021,
   T1 = 2027;
 const YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
-/** The whole page reads as a 90-second cut on the timecode HUD. */
-const CUT_SECONDS = 90,
-  FPS = 24;
 /** Same inertial glide as the About story (10% per 60 Hz frame). */
 const GLIDE = -Math.log(0.9) * 60;
 const MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ");
@@ -42,14 +39,9 @@ const duration = (c: Clip) => {
   const months = Math.max(1, Math.round((c.end - c.start) * 12));
   const y = Math.floor(months / 12),
     m = months % 12;
-  return [y && `${y} YR${y > 1 ? "S" : ""}`, m && `${m} MO${m > 1 ? "S" : ""}`]
+  return [y && `${y} yr${y > 1 ? "s" : ""}`, m && `${m} mo${m > 1 ? "s" : ""}`]
     .filter(Boolean)
     .join(" ");
-};
-const two = (n: number) => String(n).padStart(2, "0");
-const timecode = (frames: number) => {
-  const f = Math.floor(frames);
-  return `${two(Math.floor(f / (FPS * 3600)))}:${two(Math.floor(f / (FPS * 60)) % 60)}:${two(Math.floor(f / FPS) % 60)}:${two(f % FPS)}`;
 };
 
 /**
@@ -62,8 +54,6 @@ export default function ResumePage() {
   const { player, reducedMotion, goTo } = useShell();
   const scroller = useRef<HTMLDivElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
-  const tc = useRef<HTMLElement>(null);
-  const bar = useRef<HTMLElement>(null);
   // The ribbon cursor only reads isDragging here (no wheel on this page).
   const dragRef = useRef<WheelDrag>({
     isDragging: false,
@@ -96,12 +86,11 @@ export default function ResumePage() {
   );
 
   // Inertial scroll on the page's own scroller (native position, so keys,
-  // scrollbar and touch still work), the timecode HUD, and on-scroll reveals.
+  // scrollbar and touch still work) and on-scroll reveals.
   useLayoutEffect(() => {
     const el = scroller.current!;
     let target = el.scrollTop,
-      current = target,
-      key = "";
+      current = target;
     const max = () => Math.max(1, el.scrollHeight - el.clientHeight);
     const to = (y: number) => (target = Math.max(0, Math.min(max(), y)));
     const wheel = (event: WheelEvent) => {
@@ -129,13 +118,6 @@ export default function ResumePage() {
         current += (target - current) * (1 - Math.exp(-GLIDE * dt));
         if (Math.abs(target - current) < 0.5) current = target;
         el.scrollTop = current;
-      }
-      const p = el.scrollTop / max();
-      const k = timecode(p * CUT_SECONDS * FPS);
-      if (k !== key) {
-        key = k;
-        if (tc.current) tc.current.textContent = k;
-        bar.current?.style.setProperty("--p", p.toFixed(4));
       }
     });
     const reveal = new IntersectionObserver(
@@ -201,12 +183,6 @@ export default function ResumePage() {
           <VinylPlayer player={player} reducedMotion={reducedMotion} />
         </div>
       </header>
-      <footer className="cut-tc" ref={bar} aria-hidden="true">
-        <span className="cut-tc-rec" />
-        TC <b ref={tc}>00:00:00:00</b>
-        <span className="cut-tc-sep">·</span> {FPS} FPS
-        <i className="cut-tc-bar" />
-      </footer>
 
       <main className="cut-page">
         {/* ---------- SLATE (wide, like a real clapperboard) ---------- */}
@@ -259,11 +235,6 @@ export default function ResumePage() {
         <section className="cut-section" aria-labelledby="timeline-title">
           <header className="cut-head" data-in>
             <h2 id="timeline-title">THE TIMELINE</h2>
-            <p>
-              Five years of work, laid out like an edit. Click a clip to open
-              it, drag it onto another track, or scrub the playhead to see what
-              I was doing when.
-            </p>
           </header>
           <Timeline onWork={() => back(true)} />
         </section>
@@ -272,39 +243,30 @@ export default function ResumePage() {
         <section className="cut-section" aria-labelledby="kit-title">
           <header className="cut-head" data-in>
             <h2 id="kit-title">THE KIT</h2>
-            <p>What I bring to a project, sorted the way I sort footage.</p>
           </header>
           <div className="kit">
-            <div className="kit-soft" data-in>
-              <header className="kit-label">
-                <strong>SOFTWARE</strong>
-              </header>
-              <ul className="kit-apps">
-                {resume.software.map(([id, label]) => (
-                  <li key={id}>
-                    <span className="bin-logo" data-app={id}>
-                      <SoftwareEmblem software={id} />
-                    </span>
-                    <span>{label}</span>
-                  </li>
-                ))}
-              </ul>
+            <ul className="kit-dock" data-in aria-label="Software">
+              {resume.software.map(([id, label]) => (
+                <li key={id}>
+                  <span className="bin-logo" data-app={id}>
+                    <SoftwareEmblem software={id} />
+                  </span>
+                  <span className="kit-dock-name">{label}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="kit-cols">
+              {resume.bins.map((bin) => (
+                <div className="kit-col" key={bin.title} data-in>
+                  <h3>{bin.title}</h3>
+                  <ul>
+                    {bin.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-            {resume.bins.map((bin, b) => (
-              <div className="kit-row" key={bin.title} data-in>
-                <header className="kit-label">
-                  <strong>{bin.title}</strong>
-                </header>
-                <ul className="kit-chips">
-                  {bin.items.map((item) => (
-                    <li key={item}>
-                      <i className={`bin-chip bin-chip-${b}`} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -383,7 +345,6 @@ function Slate({
 }) {
   const stick = useRef<HTMLElement>(null);
   const board = useRef<HTMLDivElement>(null);
-  const [claps, setClaps] = useState(1);
   const [fx, setFx] = useState(0);
   const [touched, setTouched] = useState(false);
   const grip = useRef({
@@ -415,7 +376,6 @@ function Slate({
     window.setTimeout(() => {
       g.busy = false;
       g.angle = 0;
-      setClaps((n) => n + 1);
       setFx((n) => n + 1);
       el.animate(
         [
@@ -502,9 +462,6 @@ function Slate({
         if (!(event.target as Element).closest(".slate-stick-top")) autoClap();
       }}
     >
-      <span className="slate-hint" aria-hidden="true">
-        GRAB THE STICK · LIFT · LET GO
-      </span>
       <div className="slate-sticks">
         <i
           ref={stick}
@@ -550,15 +507,6 @@ function Slate({
         {fx > 0 && (
           <i className="slate-flash" key={`f${fx}`} aria-hidden="true" />
         )}
-        <div className="slate-top">
-          <span className="slate-label">PRODUCTION</span>
-          <span className="slate-cut">
-            RÉSUMÉ · THE 2026 CUT
-            <b className="slate-count" key={claps} aria-live="polite">
-              CLAP {two(claps)}
-            </b>
-          </span>
-        </div>
         <h1 ref={nameRef} className="slate-name" aria-label="Vishwas Kamath">
           <span aria-hidden="true">
             <span className="slate-first">
@@ -833,30 +781,16 @@ function Timeline({ onWork }: { onWork: () => void }) {
       </div>
 
       <article className="insp" key={clip.id} aria-live="polite">
-        <div className="insp-meta">
-          <dl>
-            <div>
-              <dt>IN</dt>
-              <dd>{monthOf(clip.start)}</dd>
-            </div>
-            <div>
-              <dt>OUT</dt>
-              <dd>{clip.end >= NOW - 0.01 ? "NOW" : monthOf(clip.end)}</dd>
-            </div>
-            <div>
-              <dt>DURATION</dt>
-              <dd>{duration(clip)}</dd>
-            </div>
-            <div>
-              <dt>WHERE</dt>
-              <dd>{clip.place}</dd>
-            </div>
-          </dl>
-        </div>
-        <div className="insp-main">
-          <p className="insp-dates">{clip.dates}</p>
+        <header className="insp-head">
+          <p className="insp-when">
+            <span>{clip.dates}</span>
+            <span>{duration(clip)}</span>
+          </p>
           <h3>{clip.title}</h3>
           <p className="insp-org">{clip.org}</p>
+          <p className="insp-place">{clip.place}</p>
+        </header>
+        <div className="insp-body">
           <ul>
             {clip.bullets.map((b) => (
               <li key={b}>{b}</li>

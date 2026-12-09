@@ -803,17 +803,33 @@ html[data-story-transition] .resume-trigger {
   border-top-color: var(--orange);
 }
 
-/* Clip inspector */
+/* Clip inspector: the clip you picked, read like a short case note. */
 .insp {
+  position: relative;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 56px;
   margin-top: 22px;
+  padding: 40px 44px 40px 48px;
   overflow: hidden;
-  border-radius: 18px;
-  background: var(--cream);
-  color: #242427;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(239, 235, 243, 0.08);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(107, 91, 123, 0.35), transparent 55%),
+    #2b2b2e;
+  color: var(--cream);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
   animation: insp-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.insp::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--orange);
 }
 @keyframes insp-in {
   from {
@@ -821,179 +837,125 @@ html[data-story-transition] .resume-trigger {
     transform: translateY(14px);
   }
 }
-.insp-meta {
-  padding: 26px 24px;
-  background: #242427;
-  color: var(--cream);
-}
-.insp-meta dl {
-  margin: 0;
-}
-.insp-meta dl > div {
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
-}
-.insp-meta dt {
-  margin-bottom: 5px;
-  font: 600 0.58rem/1 var(--mono);
-  letter-spacing: 0.2em;
-  color: rgba(239, 235, 243, 0.45);
-}
-.insp-meta dd {
-  margin: 0;
-  font: 700 0.8rem/1.35 var(--mono);
-  letter-spacing: 0.04em;
-}
-.insp-main {
-  padding: 30px 34px 32px;
-}
-.insp-dates {
-  margin: 0 0 8px;
-  font: 700 0.68rem/1 var(--mono);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.insp-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 16px;
+  font-family: var(--font-pally), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--orange);
 }
-.insp-main h3 {
+.insp-when span + span {
+  color: rgba(239, 235, 243, 0.5);
+  font-weight: 500;
+}
+.insp-head h3 {
   margin: 0;
   font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-size: clamp(2.3rem, 3.6vw, 3.4rem);
   font-weight: 400;
   line-height: 0.95;
+  text-wrap: balance;
 }
 .insp-org {
-  margin: 8px 0 18px;
-  font-size: 0.92rem;
+  margin: 16px 0 4px;
+  font-size: 1rem;
   font-weight: 600;
-  color: rgba(36, 36, 39, 0.6);
+  color: #c9bdd6;
 }
-.insp-main ul {
+.insp-place {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(239, 235, 243, 0.5);
+}
+.insp-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+}
+.insp-body ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.insp-main li {
-  position: relative;
-  padding-left: 20px;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: rgba(36, 36, 39, 0.84);
+.insp-body li {
+  padding: 14px 0;
+  border-top: 1px solid rgba(239, 235, 243, 0.1);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(239, 235, 243, 0.84);
 }
-.insp-main li::before {
-  content: "";
-  position: absolute;
-  top: 0.55em;
-  left: 2px;
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--orange);
+.insp-body li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 .insp-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 .insp-foot:empty {
   display: none;
 }
 .insp-tag {
-  padding: 9px 14px;
+  padding: 10px 16px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1.5px rgba(36, 36, 39, 0.3);
-  font: 700 0.66rem/1 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1.5px rgba(239, 235, 243, 0.25);
+  font-family: var(--font-pally), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 .insp-tag.is-hot {
   background: var(--orange);
   box-shadow: none;
-  color: var(--cream);
+  color: #242427;
 }
 
-/* ---------- The kit: a software dock, then skill bins as wide rows ---------- */
+/* ---------- The kit: a software dock, then three skill columns ---------- */
 .kit {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #111115;
-}
-.kit-soft,
-.kit-row {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-}
-.kit-row,
-.kit-soft + .kit-row {
-  border-top: 1px solid var(--line);
-}
-.kit-label {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 64px;
+}
+.kit-dock {
+  display: flex;
+  justify-content: space-between;
   gap: 8px;
-  padding: 22px 24px;
-  border-right: 1px solid var(--line);
-  background: rgba(239, 235, 243, 0.025);
-  font: 700 0.6rem/1 var(--mono);
-  letter-spacing: 0.18em;
-}
-.kit-label span {
-  color: var(--orange);
-}
-.kit-label strong {
-  font-family: var(--font-pally), sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.25;
-  letter-spacing: 0.06em;
-}
-.kit-label em {
-  font-style: normal;
-  color: rgba(239, 235, 243, 0.4);
-}
-/* Software dock: the eight app logos in one row. */
-.kit-apps {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
   margin: 0;
-  padding: 0;
+  padding: 18px 22px;
+  border: 1px solid rgba(239, 235, 243, 0.08);
+  border-radius: 26px;
+  background: rgba(43, 43, 46, 0.72);
+  backdrop-filter: blur(14px);
   list-style: none;
 }
-.kit-apps li {
+.kit-dock li {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 12px;
-  padding: 22px 8px 20px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-align: center;
-  color: rgba(239, 235, 243, 0.82);
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  color: rgba(239, 235, 243, 0.7);
+  transition: color 0.25s ease;
 }
-.kit-apps li + li {
-  border-left: 1px solid rgba(239, 235, 243, 0.06);
+.kit-dock .bin-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.kit-apps li:hover {
-  background: rgba(242, 193, 78, 0.1);
+.kit-dock li:hover {
   color: var(--cream);
 }
-.kit-apps .bin-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.kit-apps li:hover .bin-logo {
-  transform: translateY(-4px) scale(1.06);
+.kit-dock li:hover .bin-logo {
+  transform: translateY(-6px) scale(1.08);
 }
 .bin-logo {
   display: grid;
@@ -1005,63 +967,54 @@ html[data-story-transition] .resume-trigger {
   height: 100%;
   object-fit: contain;
 }
-.kit-apps .bin-logo .adobe-symbol {
+.kit-dock .bin-logo .adobe-symbol {
   font:
-    700 1.25rem/1 Arial,
+    700 1.35rem/1 Arial,
     sans-serif;
   letter-spacing: -0.02em;
   color: inherit;
   text-shadow: none;
   transform: none;
 }
-/* Skill bins: items as clip chips that wrap along the row. */
-.kit-chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: 8px;
+.kit-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: 48px;
+}
+/* Titles share one row, so the lists start level even when a title wraps. */
+.kit-col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.kit-col h3 {
+  margin: 0 0 18px;
+  padding-top: 18px;
+  border-top: 3px solid var(--orange);
+  font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+.kit-col ul {
   margin: 0;
-  padding: 20px 24px;
+  padding: 0;
   list-style: none;
 }
-.kit-chips li {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.86rem;
-  color: rgba(239, 235, 243, 0.86);
+.kit-col li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(239, 235, 243, 0.1);
+  font-size: 1rem;
+  color: rgba(239, 235, 243, 0.82);
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+    color 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.kit-chips li:hover {
-  border-color: rgba(242, 193, 78, 0.6);
-  background: rgba(242, 193, 78, 0.12);
-  color: var(--cream);
-}
-.bin-chip {
-  flex: none;
-  width: 14px;
-  height: 10px;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1.5px currentColor;
-  transition: background-color 0.25s ease;
-}
-.bin-chip-0 {
+.kit-col li:hover {
   color: var(--orange);
-}
-.bin-chip-1 {
-  color: var(--cream);
-}
-.bin-chip-2 {
-  color: #8d8d9a;
-}
-.kit-chips li:hover .bin-chip {
-  background: currentColor;
+  transform: translateX(6px);
 }
 
 /* ---------- End credits ---------- */
@@ -1132,38 +1085,20 @@ html[data-story-transition] .resume-trigger {
 
   .insp {
     grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
-  .insp-meta dl {
+  .kit-dock {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 18px;
-  }
-  .kit-apps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 22px;
   }
-  .kit-apps li:nth-child(5) {
-    border-left: 0;
-  }
-  .kit-apps li:nth-child(n + 5) {
-    border-top: 1px solid rgba(239, 235, 243, 0.06);
-  }
-}
-@media (max-width: 720px) {
-  .kit-soft,
-  .kit-row {
+  .kit-cols {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 40px;
   }
-  .kit-label {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 12px;
-    padding: 16px 18px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .kit-chips {
-    padding: 16px 18px;
+  .kit-col {
+    display: block;
   }
 }
 @media (max-width: 640px) {
@@ -1195,9 +1130,22 @@ html[data-story-transition] .resume-trigger {
     grid-column: 1 / -1;
     justify-self: start;
   }
-  .kit-apps .bin-logo {
-    width: 40px;
-    height: 40px;
+  .kit-dock .bin-logo {
+    width: 42px;
+    height: 42px;
+  }
+  .kit-dock {
+    padding: 18px 12px;
+  }
+  .kit-dock li {
+    font-size: 0.72rem;
+  }
+  .insp {
+    padding: 28px 22px 28px 26px;
+  }
+  .insp::before {
+    top: 28px;
+    bottom: 28px;
   }
   .credits-list > div {
     grid-template-columns: minmax(0, 1fr);
@@ -1457,14 +1405,11 @@ html[data-story-transition] .resume-trigger {
 
 /* ---------- After trimming: hero, slate and inspector spacing ---------- */
 .slate-name {
+  padding-top: 30px;
   padding-bottom: 30px;
 }
 .cut-hero {
   margin-bottom: 130px;
-}
-.insp-meta dl > div:first-child {
-  padding-top: 0;
-  border-top: 0;
 }
 
 /* The About backdrop behind the résumé (ResumeBackground). */
