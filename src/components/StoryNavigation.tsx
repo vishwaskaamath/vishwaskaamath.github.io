@@ -37,7 +37,7 @@ export default function StoryNavigation({ engine }: { engine: ScrollPhysics }) {
         stamp.height = height;
         const s = stamp.getContext("2d")!;
         s.font = `700 ${Math.round(Math.min(width * 0.36, height * 0.58))}px "Bebas Neue", sans-serif`;
-        s.fillStyle = "#2b2b2e";
+        s.fillStyle = "#1b1a20";
         s.fillText(word, width * 0.035, height * 0.95);
         stamps.set(word, stamp);
       }

@@ -12,10 +12,10 @@ the same on the
   height: 44px;
   padding: 0 6px;
   overflow: hidden;
-  border: 1px solid rgba(36, 36, 39, 0.14);
+  border: 1px solid rgba(19, 18, 22, 0.14);
   border-radius: 999px;
   background: #efebf3;
-  color: #242427;
+  color: #131216;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transform: none;
@@ -24,7 +24,7 @@ the same on the
   transform: none;
 }
 .minimal-controls .vinyl-pill:focus-visible {
-  outline: 2px solid #f2c14e;
+  outline: 2px solid #ffc233;
   outline-offset: 4px;
 }
 
@@ -37,7 +37,7 @@ the same on the
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #f2c14e;
+  background: #ffc233;
   pointer-events: none;
   transform: scale(1);
   transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
@@ -59,11 +59,11 @@ the same on the
   background:
     repeating-radial-gradient(
       circle,
-      #242427 0 1.2px,
+      #131216 0 1.2px,
       #1b1b20 1.5px 1.9px,
-      #242427 2.2px 2.8px
+      #131216 2.2px 2.8px
     ),
-    #242427;
+    #131216;
   animation: vinyl-pill-spin 4s linear infinite;
   animation-play-state: paused;
 }
@@ -120,10 +120,10 @@ the same on the
   height: 1.1em;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #242427;
+  color: #131216;
 }
 .vinyl-pill-roll > span + span {
-  color: #242427;
+  color: #131216;
 }
 .vinyl-pill:is(:hover, :focus-visible) .vinyl-pill-roll {
   transform: translateY(-50%);
@@ -141,7 +141,7 @@ the same on the
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #f2c14e;
+  background: #ffc233;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition:
     background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -151,7 +151,7 @@ the same on the
   width: 2px;
   height: 2px;
   border-radius: 999px;
-  background: #242427;
+  background: #131216;
   transition:
     height 0.3s,
     background-color 0.4s;
@@ -181,7 +181,7 @@ the same on the
   transform: scale(0.92);
 }
 .vinyl-pill:is(:hover, :focus-visible) .vinyl-pill-eq i {
-  background: #242427;
+  background: #131216;
 }
 
 @media (max-width: 759px) {
@@ -203,9 +203,9 @@ the same on the
 
 /* ---------- The Record Box: obsidian hardware chassis ---------- */
 .vinyl-panel {
-  --obsidian: #242427;
+  --obsidian: #131216;
   --cream: #efebf3;
-  --electric: #f2c14e;
+  --electric: #ffc233;
   --hair: rgba(239, 235, 243, 0.12);
   --muted: rgba(239, 235, 243, 0.55);
   --mono:
@@ -373,7 +373,7 @@ the same on the
 .vinyl-close:hover {
   border-color: var(--electric);
   color: var(--cream);
-  background: rgba(242, 193, 78, 0.08);
+  background: rgba(255, 194, 51, 0.08);
 }
 
 /* ---------- Layout ---------- */
@@ -543,10 +543,10 @@ the same on the
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 -2px 4px rgba(0, 0, 0, 0.18),
-    0 8px 22px rgba(242, 193, 78, 0.35);
+    0 8px 22px rgba(255, 194, 51, 0.35);
 }
 .vinyl-transport > .vinyl-play:hover {
-  background: #ff6334;
+  background: #ffd466;
   color: var(--obsidian);
   border: 0;
 }
@@ -594,7 +594,7 @@ the same on the
   background: linear-gradient(
     180deg,
     var(--cream) 0 44%,
-    #202023 44% 56%,
+    #111014 44% 56%,
     var(--cream) 56%
   );
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
@@ -607,7 +607,7 @@ the same on the
   background: linear-gradient(
     180deg,
     var(--cream) 0 44%,
-    #202023 44% 56%,
+    #111014 44% 56%,
     var(--cream) 56%
   );
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
@@ -649,8 +649,8 @@ the same on the
 .vinyl-list button[aria-current="true"] {
   background: linear-gradient(
     90deg,
-    rgba(242, 193, 78, 0.14) 0%,
-    rgba(242, 193, 78, 0.02) 100%
+    rgba(255, 194, 51, 0.14) 0%,
+    rgba(255, 194, 51, 0.02) 100%
   );
   box-shadow: inset 2.5px 0 0 var(--electric);
 }
@@ -774,7 +774,7 @@ the same on the
       rgba(239, 235, 243, 0.025) 0 1px,
       transparent 1px 6px
     ),
-    radial-gradient(circle closest-side, #121216, #202023);
+    radial-gradient(circle closest-side, #121216, #111014);
 }
 .deck-record {
   position: absolute;
@@ -823,7 +823,7 @@ the same on the
     ),
     repeating-radial-gradient(
       circle,
-      #242427 0 0.7px,
+      #131216 0 0.7px,
       #151518 0.9px 1.5px,
       #0c0c0e 1.7px 2.2px
     );
@@ -847,7 +847,7 @@ the same on the
   height: 100%;
 }
 .deck-label text {
-  fill: #202023;
+  fill: #111014;
   font-family: var(--font-pally), sans-serif;
 }
 .deck-label-ring {
@@ -967,7 +967,7 @@ the same on the
   stroke-width: 0.6;
 }
 .arm-index {
-  stroke: var(--electric, #f2c14e);
+  stroke: var(--electric, #ffc233);
   stroke-width: 0.9;
 }
 .arm-tube {
@@ -982,7 +982,7 @@ the same on the
   stroke-linecap: round;
 }
 .arm-head {
-  fill: #202023;
+  fill: #111014;
   stroke: rgba(239, 235, 243, 0.22);
   stroke-width: 0.7;
 }
@@ -990,7 +990,7 @@ the same on the
   fill: rgba(239, 235, 243, 0.12);
 }
 .arm-cartridge {
-  fill: #2e2e32;
+  fill: #1f1e25;
   stroke: rgba(239, 235, 243, 0.12);
   stroke-width: 0.5;
 }
@@ -1004,14 +1004,14 @@ the same on the
   stroke-linecap: round;
 }
 .arm-stylus-glow {
-  fill: #f2c14e;
+  fill: #ffc233;
   opacity: 0.75;
 }
 .arm-stylus {
-  fill: #f2c14e;
+  fill: #ffc233;
 }
 .arm-gimbal {
-  fill: #2e2e32;
+  fill: #1f1e25;
   stroke: rgba(239, 235, 243, 0.4);
   stroke-width: 1.2;
 }
@@ -1164,7 +1164,7 @@ the same on the
       transparent 0 2px,
       rgba(6, 6, 8, 0.85) 2px 3px
     ),
-    linear-gradient(to top, var(--label) 0%, #f2c14e 68%, #efebf3 100%);
+    linear-gradient(to top, var(--label) 0%, #ffc233 68%, #efebf3 100%);
   clip-path: inset(calc((1 - var(--v, 0)) * (100% - 2px)) 0 0 0 round 1.5px);
 }
 .bay-meters {
@@ -1193,8 +1193,8 @@ the same on the
   box-shadow: 0 0 4px rgba(233, 197, 141, 0.5);
 }
 .bay-segments i[data-on="true"][data-peak="true"] {
-  background: #f2c14e;
-  box-shadow: 0 0 5px #f2c14e;
+  background: #ffc233;
+  box-shadow: 0 0 5px #ffc233;
 }
 .bay-scale {
   display: flex;
@@ -1256,11 +1256,11 @@ the same on the
 }
 .vinyl-panel .bay-switch[aria-pressed="true"] {
   color: #efebf3;
-  border-color: rgba(242, 193, 78, 0.5);
+  border-color: rgba(255, 194, 51, 0.5);
 }
 .bay-switch[aria-pressed="true"] i {
-  background: #f2c14e;
-  box-shadow: 0 0 6px #f2c14e;
+  background: #ffc233;
+  box-shadow: 0 0 6px #ffc233;
 }
 @media (max-width: 420px) {
   .vinyl-panel .bay-switch {

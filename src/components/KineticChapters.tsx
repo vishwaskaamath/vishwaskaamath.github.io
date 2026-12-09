@@ -639,7 +639,7 @@ export default function KineticChapters({ engine }: { engine: ScrollPhysics }) {
             }
           sctx.fillStyle = "rgba(239, 235, 243, 0.22)";
           sctx.fill(ink);
-          sctx.fillStyle = "rgba(242, 193, 78, 0.35)";
+          sctx.fillStyle = "rgba(255, 194, 51, 0.35)";
           sctx.fill(ember);
         }
       }

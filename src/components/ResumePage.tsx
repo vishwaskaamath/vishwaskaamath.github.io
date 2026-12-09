@@ -35,14 +35,6 @@ const monthOf = (t: number) => {
   const m = Math.min(11, Math.floor((t % 1) * 12 + 1e-6));
   return `${MONTHS[m]} ${Math.floor(t)}`;
 };
-const duration = (c: Clip) => {
-  const months = Math.max(1, Math.round((c.end - c.start) * 12));
-  const y = Math.floor(months / 12),
-    m = months % 12;
-  return [y && `${y} yr${y > 1 ? "s" : ""}`, m && `${m} mo${m > 1 ? "s" : ""}`]
-    .filter(Boolean)
-    .join(" ");
-};
 
 /**
  * The résumé as its own page, cut like an edit: a film slate for the title,
@@ -781,34 +773,32 @@ function Timeline({ onWork }: { onWork: () => void }) {
       </div>
 
       <article className="insp" key={clip.id} aria-live="polite">
-        <header className="insp-head">
-          <p className="insp-when">
-            <span>{clip.dates}</span>
-            <span>{duration(clip)}</span>
-          </p>
-          <h3>{clip.title}</h3>
-          <p className="insp-org">{clip.org}</p>
-          <p className="insp-place">{clip.place}</p>
-        </header>
-        <div className="insp-body">
-          <ul>
-            {clip.bullets.map((b) => (
-              <li key={b}>{b}</li>
+        <p className="insp-years" aria-label={clip.dates}>
+          <span>{Math.floor(clip.start)}</span>
+          {Math.floor(clip.end) !== Math.floor(clip.start) && (
+            <span>{clip.end >= NOW - 0.01 ? "NOW" : Math.floor(clip.end)}</span>
+          )}
+        </p>
+        <div className="insp-info">
+          <h3>{clip.card.name}</h3>
+          <p className="insp-line">{clip.card.line}</p>
+          <ul className="insp-tags">
+            {clip.card.tags.map((t) => (
+              <li key={t}>{t}</li>
             ))}
           </ul>
-          <div className="insp-foot">
-            {clip.action && (
-              <KineticPill
-                label={`${clip.action} ↗`}
-                tone="orange"
-                onClick={onWork}
-              />
-            )}
-            {clip.score && (
-              <span className="insp-tag is-hot">{clip.score}</span>
-            )}
-            {clip.tag && <span className="insp-tag">{clip.tag}</span>}
-          </div>
+          {(clip.action || clip.score) && (
+            <div className="insp-foot">
+              {clip.action && (
+                <KineticPill
+                  label={`${clip.action} ↗`}
+                  tone="orange"
+                  onClick={onWork}
+                />
+              )}
+              {clip.score && <span className="insp-score">{clip.score}</span>}
+            </div>
+          )}
         </div>
       </article>
     </div>

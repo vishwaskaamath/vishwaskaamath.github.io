@@ -165,7 +165,7 @@
 /* A razor 2px orange rule frames the top of the cream contact band. */
 .story-contact.kinetic-contact {
   margin-top: 0;
-  border-top: 2px solid #f2c14e;
+  border-top: 2px solid #ffc233;
   /* Clip the ticker sideways but let the wave rise above the section. */
   overflow: clip visible;
 }

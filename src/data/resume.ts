@@ -24,6 +24,8 @@ export type Clip = {
   title: string;
   org: string;
   bullets: string[];
+  /** The short version shown on the résumé page's clip card. */
+  card: { name: string; line: string; tags: string[] };
   tone: "orange" | "cream" | "obsidian" | "ink" | "outline";
   /** A link back into the portfolio's Work wheel. */
   action?: string;
@@ -77,6 +79,11 @@ export const resume = {
   clips: [
     {
       id: "art",
+      card: {
+        name: "Art Direction & Brand Identity",
+        line: "Setting the look for campaigns, products and channels.",
+        tags: ["Moodboards", "Key art", "Type"],
+      },
       track: "V3",
       trackLabel: "ART DIRECTION",
       start: 2023,
@@ -93,6 +100,11 @@ export const resume = {
     },
     {
       id: "uiux",
+      card: {
+        name: "UI/UX & Interactive Design",
+        line: "Interfaces and prototypes in Figma that feel good to use.",
+        tags: ["Web UI", "Prototypes", "Design systems"],
+      },
       track: "V2",
       trackLabel: "UI / UX",
       start: 2024,
@@ -111,6 +123,11 @@ export const resume = {
     },
     {
       id: "edit",
+      card: {
+        name: "Video Editor & Motion Designer",
+        line: "Short-form, commercials and showreels, cut to the beat.",
+        tags: ["Editing", "2D & 3D motion", "Colour & sound"],
+      },
       track: "V1",
       trackLabel: "EDIT & MOTION",
       start: 2021,
@@ -129,6 +146,11 @@ export const resume = {
     },
     {
       id: "bba",
+      card: {
+        name: "BBA, PES University",
+        line: "The business side: who it's for and why it works.",
+        tags: ["Strategy", "Finance", "Marketing"],
+      },
       track: "A1",
       trackLabel: "STUDY",
       start: 2025 + 7 / 12,
@@ -146,6 +168,11 @@ export const resume = {
     },
     {
       id: "vara",
+      card: {
+        name: "VARA Foundation Intern",
+        line: "Learning workshops for kids across Bengaluru.",
+        tags: ["Workshops", "Visual learning", "Community"],
+      },
       track: "A2",
       trackLabel: "COMMUNITY",
       start: 2026 + 5 / 12,
@@ -217,10 +244,7 @@ export const resume = {
       ["Business strategy", "Finance", "Performance marketing", "Operations"],
     ],
     ["CGPA", ["8.45"]],
-    [
-      "LANGUAGES",
-      ["English (fluent)", "Hindi (proficient)"],
-    ],
+    ["LANGUAGES", ["English (fluent)", "Hindi (proficient)"]],
     ["BASED IN", ["Bengaluru, India", "Open to remote & on-site"]],
     ["AVAILABLE FOR", ["Freelance, agency & studio roles"]],
   ] as [string, string[]][],

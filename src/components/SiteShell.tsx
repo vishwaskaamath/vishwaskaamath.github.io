@@ -109,7 +109,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         px = Math.floor((px * width * 0.93) / w);
         s.font = `700 ${px}px "Bebas Neue", sans-serif`;
       }
-      s.fillStyle = "#2b2b2e";
+      s.fillStyle = "#1b1a20";
       s.fillText(word, width * 0.035, height * 0.95);
       return stamp;
     };

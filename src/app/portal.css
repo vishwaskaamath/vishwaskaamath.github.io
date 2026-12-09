@@ -19,7 +19,7 @@
   border: 0;
   border-radius: 999px;
   background: #efebf3;
-  color: #242427;
+  color: #131216;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
   font-weight: 400;
   cursor: pointer;
@@ -31,10 +31,10 @@
 .story-portal button.portal-pill:hover,
 .story-portal button.portal-pill:focus-visible {
   background: #efebf3;
-  color: #242427;
+  color: #131216;
 }
 .story-portal button.portal-pill:focus-visible {
-  outline: 2px solid #f2c14e;
+  outline: 2px solid #ffc233;
   outline-offset: 4px;
 }
 
@@ -47,7 +47,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #f2c14e;
+  background: #ffc233;
   pointer-events: none;
   transform: scale(1);
   transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
@@ -79,10 +79,10 @@
 .portal-roll .portal-label {
   display: block;
   height: 1.1em;
-  color: #242427;
+  color: #131216;
 }
 .portal-roll .portal-label + .portal-label {
-  color: #242427;
+  color: #131216;
 }
 .portal-pill:is(:hover, :focus-visible) .portal-roll {
   transform: translateY(-50%);
@@ -100,8 +100,8 @@
   height: 34px;
   overflow: hidden;
   border-radius: 50%;
-  background: #f2c14e;
-  color: #242427;
+  background: #ffc233;
+  color: #131216;
   transition:
     background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -109,7 +109,7 @@
 }
 .portal-pill:is(:hover, :focus-visible) .portal-circle {
   background: #efebf3;
-  color: #242427;
+  color: #131216;
   transform: scale(0.92);
 }
 .portal-arrows {

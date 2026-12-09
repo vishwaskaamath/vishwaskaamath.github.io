@@ -1,13 +1,13 @@
 /* Résumé page (/resume, ResumePage.tsx), its page-change cover (SiteShell),
    the top-left trigger on the portfolio, and the shared kinetic pill.
-   Obsidian #242427, warm cream #efebf3, electric orange #f2c14e. */
+   Obsidian #131216, warm cream #efebf3, electric orange #ffc233. */
 
 /* ---------- Kinetic pill (KineticPill.tsx) ---------- */
 .kpill {
   --pill-bg: #efebf3;
-  --pill-ink: #242427;
-  --pill-flood: #f2c14e;
-  --pill-ink-hover: #242427;
+  --pill-ink: #131216;
+  --pill-flood: #ffc233;
+  --pill-ink-hover: #131216;
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -29,18 +29,18 @@
   padding: 0 6px 0 20px;
 }
 .kpill-dark {
-  --pill-bg: #242427;
+  --pill-bg: #131216;
   --pill-ink: #efebf3;
 }
 .kpill-orange {
-  --pill-bg: #f2c14e;
-  --pill-ink: #242427;
+  --pill-bg: #ffc233;
+  --pill-ink: #131216;
   --pill-ink-hover: #efebf3;
-  --pill-flood: #242427;
+  --pill-flood: #131216;
 }
 .kpill-outline {
   --pill-bg: transparent;
-  box-shadow: inset 0 0 0 1.5px #242427;
+  box-shadow: inset 0 0 0 1.5px #131216;
 }
 .kpill-ghost {
   --pill-bg: transparent;
@@ -106,8 +106,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #f2c14e;
-  color: #242427;
+  background: #ffc233;
+  color: #131216;
   font-weight: 700;
   transition:
     background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -116,11 +116,11 @@
 }
 .kpill:is(:hover, :focus-visible) .kpill-circle {
   background: #efebf3;
-  color: #242427;
+  color: #131216;
   transform: scale(0.9);
 }
 .kpill:focus-visible {
-  outline: 2px solid #f2c14e;
+  outline: 2px solid #ffc233;
   outline-offset: 3px;
 }
 
@@ -157,7 +157,7 @@ html[data-story-transition] .resume-trigger {
    ===================================================================== */
 .cut {
   --cream: #efebf3;
-  --orange: #f2c14e;
+  --orange: #ffc233;
   --line: rgba(239, 235, 243, 0.12);
   --mono:
     ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
@@ -171,15 +171,15 @@ html[data-story-transition] .resume-trigger {
   background:
     radial-gradient(
       60vw 50vh at 8% 0%,
-      rgba(242, 193, 78, 0.16),
+      rgba(255, 194, 51, 0.16),
       transparent 70%
     ),
     radial-gradient(
       50vw 60vh at 100% 55%,
-      rgba(242, 193, 78, 0.07),
+      rgba(255, 194, 51, 0.07),
       transparent 70%
     ),
-    #242427;
+    #131216;
   color: var(--cream);
   font-family: var(--font-pally), sans-serif;
   scrollbar-width: thin;
@@ -255,7 +255,7 @@ html[data-story-transition] .resume-trigger {
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(36, 36, 39, 0.72);
+  background: rgba(19, 18, 22, 0.72);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   font: 600 10px/1 var(--mono);
@@ -347,13 +347,13 @@ html[data-story-transition] .resume-trigger {
   left: 0;
   right: 0;
   height: 32px;
-  border: 2px solid #242427;
+  border: 2px solid #131216;
   background: repeating-linear-gradient(
     -58deg,
     var(--cream) 0 26px,
-    #242427 26px 52px,
+    #131216 26px 52px,
     var(--orange) 52px 78px,
-    #242427 78px 104px
+    #131216 78px 104px
   );
 }
 .slate-stick-base {
@@ -361,9 +361,9 @@ html[data-story-transition] .resume-trigger {
   background: repeating-linear-gradient(
     58deg,
     var(--cream) 0 26px,
-    #242427 26px 52px,
+    #131216 26px 52px,
     var(--orange) 52px 78px,
-    #242427 78px 104px
+    #131216 78px 104px
   );
 }
 .slate-stick-top {
@@ -397,7 +397,7 @@ html[data-story-transition] .resume-trigger {
   z-index: 2;
   width: 16px;
   height: 16px;
-  border: 3px solid #242427;
+  border: 3px solid #131216;
   border-radius: 50%;
   background: var(--cream);
 }
@@ -405,11 +405,11 @@ html[data-story-transition] .resume-trigger {
   /* The name is sized to the board's width (container units), so it always
      sits on one line. */
   container-type: inline-size;
-  border: 2px solid #242427;
+  border: 2px solid #131216;
   border-top: 0;
   border-radius: 0 0 16px 16px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%), #2e2e32;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%), #1f1e25;
   box-shadow: inset 0 0 0 1px rgba(239, 235, 243, 0.06);
   animation: slate-thud 1.2s 0.35s both;
 }
@@ -569,7 +569,7 @@ html[data-story-transition] .resume-trigger {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: #262629;
+  background: #16151a;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
   scrollbar-width: thin;
 }
@@ -720,7 +720,7 @@ html[data-story-transition] .resume-trigger {
 }
 .tl-clip.is-cream {
   background: var(--cream);
-  color: #242427;
+  color: #131216;
 }
 .tl-clip.is-obsidian {
   background: #1d1d24;
@@ -735,7 +735,7 @@ html[data-story-transition] .resume-trigger {
   background: #2a2a34;
 }
 .tl-clip.is-outline {
-  background: rgba(242, 193, 78, 0.14);
+  background: rgba(255, 194, 51, 0.14);
   box-shadow: inset 0 0 0 1.5px var(--orange);
 }
 .tl-clip.is-ink::before,
@@ -753,14 +753,14 @@ html[data-story-transition] .resume-trigger {
 .tl-clip[data-selected="true"] {
   opacity: 1;
   box-shadow:
-    0 0 0 2px #262629,
+    0 0 0 2px #16151a,
     0 0 0 4px var(--cream),
     0 10px 24px rgba(0, 0, 0, 0.5);
 }
 .tl-clip.is-obsidian[data-selected="true"] {
   box-shadow:
     inset 0 0 0 1px var(--orange),
-    0 0 0 2px #262629,
+    0 0 0 2px #16151a,
     0 0 0 4px var(--cream),
     0 10px 24px rgba(0, 0, 0, 0.5);
 }
@@ -778,7 +778,7 @@ html[data-story-transition] .resume-trigger {
   width: 2px;
   margin-left: -1px;
   background: var(--orange);
-  box-shadow: 0 0 12px rgba(242, 193, 78, 0.7);
+  box-shadow: 0 0 12px rgba(255, 194, 51, 0.7);
   pointer-events: none;
   transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -803,33 +803,19 @@ html[data-story-transition] .resume-trigger {
   border-top-color: var(--orange);
 }
 
-/* Clip inspector: the clip you picked, read like a short case note. */
+/* Clip card: the years big on the left, a short note on the right. */
 .insp {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 56px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
   margin-top: 22px;
-  padding: 40px 44px 40px 48px;
-  overflow: hidden;
-  border: 1px solid rgba(239, 235, 243, 0.08);
+  padding: 44px 52px;
+  border: 1px solid rgba(239, 235, 243, 0.1);
   border-radius: 20px;
-  background:
-    radial-gradient(120% 140% at 0% 0%, rgba(107, 91, 123, 0.35), transparent 55%),
-    #2b2b2e;
+  background: #1b1a20;
   color: var(--cream);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
   animation: insp-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.insp::before {
-  content: "";
-  position: absolute;
-  top: 40px;
-  bottom: 40px;
-  left: 0;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: var(--orange);
 }
 @keyframes insp-in {
   from {
@@ -837,82 +823,59 @@ html[data-story-transition] .resume-trigger {
     transform: translateY(14px);
   }
 }
-.insp-when {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 0 0 16px;
-  font-family: var(--font-pally), sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--orange);
-}
-.insp-when span + span {
-  color: rgba(239, 235, 243, 0.5);
-  font-weight: 500;
-}
-.insp-head h3 {
-  margin: 0;
-  font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  font-size: clamp(2.3rem, 3.6vw, 3.4rem);
-  font-weight: 400;
-  line-height: 0.95;
-  text-wrap: balance;
-}
-.insp-org {
-  margin: 16px 0 4px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #c9bdd6;
-}
-.insp-place {
-  margin: 0;
-  font-size: 0.9rem;
-  color: rgba(239, 235, 243, 0.5);
-}
-.insp-body {
+.insp-years {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-}
-.insp-body ul {
   margin: 0;
+  font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(4.5rem, 8vw, 7.5rem);
+  line-height: 0.84;
+  color: var(--orange);
+}
+.insp-years span + span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cream);
+}
+.insp-info h3 {
+  margin: 0;
+  font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+.insp-line {
+  margin: 14px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: rgba(239, 235, 243, 0.78);
+}
+.insp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cream);
 }
-.insp-body li {
-  padding: 14px 0;
-  border-top: 1px solid rgba(239, 235, 243, 0.1);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(239, 235, 243, 0.84);
-}
-.insp-body li:first-child {
-  padding-top: 0;
-  border-top: 0;
+.insp-tags li + li::before {
+  content: "/";
+  margin: 0 12px;
+  color: var(--orange);
 }
 .insp-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 14px;
+  margin-top: 26px;
 }
-.insp-foot:empty {
-  display: none;
-}
-.insp-tag {
-  padding: 10px 16px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1.5px rgba(239, 235, 243, 0.25);
-  font-family: var(--font-pally), sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.insp-tag.is-hot {
-  background: var(--orange);
-  box-shadow: none;
-  color: #242427;
+.insp-score {
+  font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--orange);
 }
 
 /* ---------- The kit: a software dock, then three skill columns ---------- */
@@ -1085,7 +1048,12 @@ html[data-story-transition] .resume-trigger {
 
   .insp {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 24px;
+  }
+  .insp-years {
+    flex-direction: row;
+    gap: 0.25em;
+    font-size: 4.2rem;
   }
   .kit-dock {
     display: grid;
@@ -1141,11 +1109,7 @@ html[data-story-transition] .resume-trigger {
     font-size: 0.72rem;
   }
   .insp {
-    padding: 28px 22px 28px 26px;
-  }
-  .insp::before {
-    top: 28px;
-    bottom: 28px;
+    padding: 28px 24px;
   }
   .credits-list > div {
     grid-template-columns: minmax(0, 1fr);
@@ -1207,7 +1171,7 @@ html[data-story-transition] .resume-trigger {
   right: 0;
   z-index: 40;
   height: 104px;
-  background: linear-gradient(180deg, rgba(36, 36, 39, 0.92) 30%, transparent);
+  background: linear-gradient(180deg, rgba(19, 18, 22, 0.92) 30%, transparent);
   pointer-events: none;
 }
 
@@ -1267,7 +1231,7 @@ html[data-story-transition] .resume-trigger {
   height: 3px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--orange), #fff6e8 45%, var(--orange));
-  box-shadow: 0 0 18px 4px rgba(242, 193, 78, 0.75);
+  box-shadow: 0 0 18px 4px rgba(255, 194, 51, 0.75);
   transform-origin: 2% 50%;
   animation: slate-fx-line 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -1317,7 +1281,7 @@ html[data-story-transition] .resume-trigger {
   background: radial-gradient(
     120% 70% at 30% 0%,
     rgba(255, 246, 232, 0.5),
-    rgba(242, 193, 78, 0.18) 45%,
+    rgba(255, 194, 51, 0.18) 45%,
     transparent 75%
   );
   pointer-events: none;
@@ -1349,7 +1313,7 @@ html[data-story-transition] .resume-trigger {
   0% {
     transform: scale(1.35);
     background: var(--cream);
-    color: #242427;
+    color: #131216;
   }
 }
 
@@ -1379,7 +1343,7 @@ html[data-story-transition] .resume-trigger {
   cursor: grabbing;
   opacity: 1;
   box-shadow:
-    0 0 0 2px #262629,
+    0 0 0 2px #16151a,
     0 0 0 4px var(--orange),
     0 18px 36px rgba(0, 0, 0, 0.65);
   transition: none;
@@ -1390,11 +1354,11 @@ html[data-story-transition] .resume-trigger {
     box-shadow 0.35s ease;
 }
 .tl-lane[data-target="true"] {
-  background: rgba(242, 193, 78, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(242, 193, 78, 0.45);
+  background: rgba(255, 194, 51, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 194, 51, 0.45);
 }
 .tl-labels span[data-target="true"] {
-  background: rgba(242, 193, 78, 0.1);
+  background: rgba(255, 194, 51, 0.1);
   color: var(--cream);
 }
 @media (max-width: 640px) {

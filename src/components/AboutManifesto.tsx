@@ -384,7 +384,7 @@ export default function AboutManifesto({ engine }: { engine: ScrollPhysics }) {
             cx="65"
             cy="0"
             r="5"
-            fill="#f2c14e"
+            fill="#ffc233"
           />
           <path
             className="manifesto-path"
@@ -420,12 +420,12 @@ export default function AboutManifesto({ engine }: { engine: ScrollPhysics }) {
             <path
               d="M0 0 L-14 -8 L-40 -8 L-40 8 L-14 8 Z"
               fill="#efebf3"
-              stroke="#f2c14e"
+              stroke="#ffc233"
               strokeWidth="2"
             />
-            <path d="M0 0 L-14 -8 L-14 8 Z" fill="#f2c14e" />
-            <path d="M-33 -8 V8 M-27 -8 V8" stroke="#2b2b2e" strokeWidth="2" />
-            <circle cx="0" cy="0" r="2.5" fill="#f2c14e" />
+            <path d="M0 0 L-14 -8 L-14 8 Z" fill="#ffc233" />
+            <path d="M-33 -8 V8 M-27 -8 V8" stroke="#1b1a20" strokeWidth="2" />
+            <circle cx="0" cy="0" r="2.5" fill="#ffc233" />
           </g>
         </svg>
         <div className="station-list">

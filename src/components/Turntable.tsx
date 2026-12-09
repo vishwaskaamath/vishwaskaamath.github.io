@@ -360,7 +360,7 @@ export default function Turntable({
           <linearGradient id={`${id}-weight`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#0d0d10" />
             <stop offset="0.4" stopColor="#34343b" />
-            <stop offset="1" stopColor="#202023" />
+            <stop offset="1" stopColor="#111014" />
           </linearGradient>
           <linearGradient id={`${id}-chrome`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#6a6a72" />
@@ -374,8 +374,8 @@ export default function Turntable({
           </radialGradient>
           <radialGradient id={`${id}-base`} cx="0.4" cy="0.35" r="0.75">
             <stop offset="0" stopColor="#2b2b32" />
-            <stop offset="0.75" stopColor="#2e2e32" />
-            <stop offset="1" stopColor="#202023" />
+            <stop offset="0.75" stopColor="#1f1e25" />
+            <stop offset="1" stopColor="#111014" />
           </radialGradient>
         </defs>
         {/* Machined gimbal base, arm rest and cue lever. */}

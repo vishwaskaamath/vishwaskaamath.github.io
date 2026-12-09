@@ -3,7 +3,7 @@ const smooth = (n: number) => {
   const t = clamp01(n);
   return t * t * (3 - 2 * t);
 };
-/** Unread terracotta -> orange frontier -> opaque read text. Reversible and continuous. */
+/** Unread faint purple -> gold frontier -> opaque read text. Reversible and continuous. */
 export function wordRevealColor(
   index: number,
   count: number,
@@ -11,9 +11,9 @@ export function wordRevealColor(
 ) {
   const cursor = clamp01(progress) * (count + 6) - 3,
     d = index - cursor;
-  const unread = [255, 85, 38, 0.34],
-    active = [255, 77, 28, 1],
-    read = [243, 239, 230, 1];
+  const unread = [160, 128, 204, 0.32],
+    active = [255, 194, 51, 1],
+    read = [239, 235, 243, 1];
   const from = d >= 0 ? unread : active,
     to = d >= 0 ? active : read,
     t = d >= 0 ? smooth(1 - d / 1.5) : smooth(-d / 1.5);
