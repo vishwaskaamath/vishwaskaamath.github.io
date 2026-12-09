@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import type { ScrollPhysics } from "@/lib/scrollPhysics";
 
 /** Marker ink, matching the trail line. */
-const INK = "#ffc233";
+const INK = "#ff4d1c";
 
 /**
  * Pick up the About page's marker and draw with it.
@@ -189,14 +189,14 @@ export default function MarkerDraw({ engine }: { engine: ScrollPhysics }) {
               <svg viewBox="-44 -12 48 24" width="58" height="29">
                 <path
                   d="M0 0 L-14 -8 L-40 -8 L-40 8 L-14 8 Z"
-                  fill="#efebf3"
+                  fill="#f3efe6"
                   stroke={INK}
                   strokeWidth="2"
                 />
                 <path d="M0 0 L-14 -8 L-14 8 Z" fill={INK} />
                 <path
                   d="M-33 -8 V8 M-27 -8 V8"
-                  stroke="#1b1a20"
+                  stroke="#111113"
                   strokeWidth="2"
                 />
               </svg>

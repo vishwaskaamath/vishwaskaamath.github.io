@@ -120,7 +120,7 @@ const SPOT: Record<string, string> = {
   pr: "#9999FF",
   ae: "#9999FF",
   ps: "#31A8FF",
-  figma: "#F24E1E",
+  figma: "#FF4D1C",
   blender: "#EA7600",
   davinci: "#38BDF8",
   handbrake: "#4ADE80",
@@ -637,9 +637,9 @@ export default function KineticChapters({ engine }: { engine: ScrollPhysics }) {
               const size = 1.5 + near * 1.1;
               (r === 1 || r === 4 ? ember : ink).rect(x, y, size, size);
             }
-          sctx.fillStyle = "rgba(239, 235, 243, 0.22)";
+          sctx.fillStyle = "rgba(243, 239, 230, 0.22)";
           sctx.fill(ink);
-          sctx.fillStyle = "rgba(255, 194, 51, 0.35)";
+          sctx.fillStyle = "rgba(255, 77, 28, 0.35)";
           sctx.fill(ember);
         }
       }

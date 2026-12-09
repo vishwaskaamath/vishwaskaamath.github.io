@@ -12,9 +12,6 @@ import { projects } from "@/data/projects";
 import { createWaveRenderer } from "@/lib/waveRenderer";
 
 /** Sparse editorial backdrop; all input and motion stay outside React state. */
-/** Site theme: dusty purple, muted gold and deep plum fog behind the ribbons. */
-const THEME_FOG: [string, string, string] = ["#7c4fc0", "#d1921a", "#4a2580"];
-
 export default function WavyBackground({
   reducedMotion,
   paused = false,
@@ -119,9 +116,9 @@ export default function WavyBackground({
         : "";
       const palette = about
         ? chapter?.workflow
-          ? [brand || "#7c4fc0", "#d1921a", "#4a2580"]
-          : THEME_FOG
-        : THEME_FOG;
+          ? [brand || "#a855f7", "#38bdf8", "#f97316"]
+          : ["#FF4D1C", "#702633", "#18564e"]
+        : projects[frame.index]?.accentPalette;
       const dynamics = {
         mouseX: x,
         mouseY: y,

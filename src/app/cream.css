@@ -5,16 +5,16 @@
   isolation: isolate;
 }
 .story-capabilities {
-  --cream-top: #efebf3;
+  --cream-top: #f3efe6;
   background:
-    radial-gradient(90% 60% at 85% 10%, #f8f6fb 0%, transparent 60%),
-    linear-gradient(180deg, #efebf3 0%, #e3dde9 100%);
+    radial-gradient(90% 60% at 85% 10%, #fbf6ee 0%, transparent 60%),
+    linear-gradient(180deg, #f3efe6 0%, #ede4d5 100%);
 }
 .story-contact {
-  --cream-top: #e9e4ee;
+  --cream-top: #efe7da;
   background:
-    radial-gradient(70% 55% at 50% 42%, #f7f5fa 0%, transparent 70%),
-    linear-gradient(180deg, #e9e4ee 0%, #efebf3 100%);
+    radial-gradient(70% 55% at 50% 42%, #faf5ec 0%, transparent 70%),
+    linear-gradient(180deg, #efe7da 0%, #f3efe6 100%);
 }
 .cream-field {
   position: absolute;
@@ -144,7 +144,7 @@
   width: 100%;
   height: 64px;
   background: transparent;
-  fill: #e3dde9;
+  fill: #ede4d5;
   pointer-events: none;
 }
 /* Torn paper seam where the dark runway (and the falling background behind
@@ -155,7 +155,7 @@
   left: 0;
   right: 0;
   height: 26px;
-  background: #efebf3;
+  background: #f3efe6;
   pointer-events: none;
 }
 .story-workflow.kinetic-workflow {
@@ -165,7 +165,7 @@
 /* A razor 2px orange rule frames the top of the cream contact band. */
 .story-contact.kinetic-contact {
   margin-top: 0;
-  border-top: 2px solid #ffc233;
+  border-top: 2px solid #ff4d1c;
   /* Clip the ticker sideways but let the wave rise above the section. */
   overflow: clip visible;
 }

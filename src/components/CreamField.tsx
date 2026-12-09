@@ -90,7 +90,7 @@ function buildFlow(width: number, height: number) {
     svg(
       w,
       h,
-      `<path d="${accent.join("")}" stroke="rgba(255,194,51,0.34)" stroke-width="1.5"/>`,
+      `<path d="${accent.join("")}" stroke="rgba(255,77,28,0.34)" stroke-width="1.5"/>`,
     ),
   ];
 }
@@ -135,12 +135,12 @@ function buildRipple(width: number, height: number, cx0: number, cy0: number) {
       w,
       h,
       `<path d="${bands[i]}" stroke="rgba(17,17,19,0.17)" stroke-width="1.15"/>` +
-        `<path d="${accents[i]}" stroke="rgba(255,194,51,0.32)" stroke-width="1.5"/>`,
+        `<path d="${accents[i]}" stroke="rgba(255,77,28,0.32)" stroke-width="1.5"/>`,
     );
   const wave = svg(
     w,
     h,
-    `<path d="${ring(cx, cy, maxR * 0.9, 7)}" stroke="rgba(255,194,51,0.55)" stroke-width="1.6"/>`,
+    `<path d="${ring(cx, cy, maxR * 0.9, 7)}" stroke="rgba(255,77,28,0.55)" stroke-width="1.6"/>`,
   );
   return {
     layers: [layer(0), layer(1)],
