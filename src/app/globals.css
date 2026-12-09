@@ -3332,7 +3332,7 @@ html.ribbon-cursor-enabled[data-wheel-dragging="true"] *:active {
   width: 160px;
   height: 4px;
   margin-top: 24px;
-  background: #ff4d1c33;
+  background: #f2c14e33;
   border-radius: 999px;
 }
 .capabilities-trail-anchor:after {
